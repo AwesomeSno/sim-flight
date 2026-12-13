@@ -1,82 +1,150 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111820">
-  <meta name="description" content="Fly a crosswind approach to Port Azure. Steer through eight gates, lower the gear and land on runway 09 in this free browser game.">
-  <title>SIM — Final Approach</title>
-  <link rel="icon" href="./mark.svg">
-  <script type="module" crossorigin src="./assets/index-C7fUX1pI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DeXzfqOd.css">
-</head>
-<body>
-  <main id="sim" data-state="menu">
-    <canvas id="world" aria-hidden="true"></canvas>
-    <canvas id="panel" aria-hidden="true"></canvas>
-    <div class="shade"></div>
-    <header>
-      <div class="brand" aria-label="SIM">
-        <svg aria-hidden="true" viewBox="0 0 53 34"><path d="M1 2h50L25 32h-9L36 9H7zm9 11h18l-6 7h-6z" fill="currentColor"/></svg>
-        <span>SIM</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#111820" />
+    <meta
+      name="description"
+      content="Fly a crosswind approach to Port Azure. Tune the tower, fly a single-engine aircraft and land on runway 09 in this free browser simulator."
+    />
+    <title>SIM — Final Approach</title>
+    <link rel="icon" href="./mark.svg" />
+    <script type="module" crossorigin src="./assets/index-DYpljDvy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CUaMUcxB.css">
+  </head>
+  <body>
+    <main id="sim" data-state="menu">
+      <div id="outside">
+        <canvas id="world" aria-hidden="true"></canvas>
+        <canvas id="panel" aria-hidden="true"></canvas>
       </div>
-      <nav aria-label="Game settings">
-        <button class="icon-btn" id="sound" aria-label="Mute sound" title="Mute sound (M)"><i data-lucide="volume-2"></i></button>
-        <button class="icon-btn" id="full" aria-label="Enter fullscreen" title="Enter fullscreen (F)"><i data-lucide="maximize"></i></button>
-        <button class="icon-btn" id="pause" aria-label="Pause flight" title="Pause flight (Esc)"><i data-lucide="pause"></i></button>
-      </nav>
-    </header>
-    <section id="menu" aria-labelledby="title">
-      <div class="hero">
-        <div class="eyebrow"><b></b> PILOT <span>/</span> MISSION 01</div>
-        <h1 id="title">FINAL<br>APPROACH</h1>
-        <p>Fight the crosswind. Line up with the runway.<br>Bring it down in one piece.</p>
-        <div class="actions">
-          <button id="start" class="primary" disabled><i data-lucide="play" fill="currentColor"></i> <span>Start flight</span></button>
-          <button id="help" class="secondary"><i data-lucide="gamepad-2"></i>How to play</button>
+      <div class="shade"></div>
+      <header>
+        <div class="brand" aria-label="SIM">
+          <svg aria-hidden="true" viewBox="0 0 53 34">
+            <path d="M1 2h50L25 32h-9L36 9H7zm9 11h18l-6 7h-6z" fill="currentColor" />
+          </svg>
+          <span>SIM</span>
         </div>
-      </div>
-      <div class="strip">
-        <span><i data-lucide="map-pin"></i> Port Azure</span>
-        <span><i data-lucide="sunset"></i> Dusk</span>
-        <span><i data-lucide="wind"></i> Crosswind</span>
-      </div>
-      <div id="best" hidden></div>
-    </section>
-    <section id="flight" aria-label="Flight controls">
-      <div class="metrics">
-        <div><span>Gates</span><b id="count">0 / 8</b></div>
-        <div><span>Runway</span><b id="range">5.8 KM</b></div>
-        <div><span>Score</span><b id="score">0000</b></div>
-      </div>
-      <div id="radio" role="status" aria-live="polite"><i data-lucide="radio"></i><span></span></div>
-      <div id="stick" hidden><div></div></div>
-      <div class="flight-info" id="airdata">
-        <div><em>SPD</em> <strong id="spd"></strong> KT</div>
-        <div><em>ALT</em> <strong id="alt"></strong> FT</div>
-        <div><i data-lucide="wind"></i><strong id="wind"></strong> KT</div>
-      </div>
-      <div class="throttle" id="power">
-        <button id="plus" aria-label="Increase power" title="Increase power (W)"><i data-lucide="plus"></i></button>
-        <label>Power<b id="pwr">57%</b></label>
-        <button id="minus" aria-label="Reduce power" title="Reduce power (S)"><i data-lucide="minus"></i></button>
-      </div>
-      <div id="guide"><span class="keys">← ↑ ↓ → &nbsp; Steer</span><span class="touch">Drag to steer</span></div>
-      <button id="gear" class="flight-btn"><i data-lucide="arrow-down-to-line"></i><span>Gear down</span><kbd>G</kbd></button>
-      <button id="brake" class="flight-btn" hidden><i data-lucide="circle-stop"></i>Hold brake<kbd>Space</kbd></button>
-    </section>
-    <dialog id="overlay" aria-labelledby="modal-title">
-      <button id="close" class="icon-btn" aria-label="Close"><i data-lucide="x"></i></button>
-      <div class="eyebrow" id="tagline"></div>
-      <h2 id="modal-title"></h2>
-      <div id="detail"></div>
-      <div class="actions">
-        <button class="primary" id="continue"></button>
-        <button class="secondary" id="home"><i data-lucide="house"></i>Menu</button>
-      </div>
-    </dialog>
-    <noscript>Enable JavaScript to fly in SIM.</noscript>
-  </main>
-  <script defer src="https://app.merryshipmas.com/u.js" data-project="sim-f3face"></script>
-</body>
+        <nav aria-label="Game settings">
+          <button id="log" aria-label="Release notes and flight log">
+            <span>v1</span> Updates
+          </button>
+          <button class="icon-btn" id="sound" aria-label="Mute sound" title="Mute sound (M)">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <button
+            class="icon-btn"
+            id="full"
+            aria-label="Enter fullscreen"
+            title="Enter fullscreen (F)"
+          >
+            <i data-lucide="maximize"></i>
+          </button>
+          <button class="icon-btn" id="pause" aria-label="Pause flight" title="Pause flight (Esc)">
+            <i data-lucide="pause"></i>
+          </button>
+        </nav>
+      </header>
+      <section id="menu" aria-labelledby="title">
+        <div class="hero">
+          <div class="eyebrow">
+            <b></b> PILOT <span>/</span> <span id="mission">172S · ANALOG</span>
+          </div>
+          <h1 id="title">FINAL<br />APPROACH</h1>
+          <p>Contact the tower. Fly the crosswind.<br />Bring your 172S home to runway 09.</p>
+          <div class="actions">
+            <button id="start" class="primary" disabled>
+              <i data-lucide="play" fill="currentColor"></i> <span>Start flight</span>
+            </button>
+            <button id="cold" class="secondary" disabled>
+              <i data-lucide="power"></i>Cold start
+            </button>
+          </div>
+          <button id="help"><i data-lucide="book-open"></i> Pilot guide</button>
+        </div>
+        <div class="strip">
+          <span><i data-lucide="map-pin"></i> Port Azure</span>
+          <span><i data-lucide="sunset"></i> Dusk</span>
+          <span><i data-lucide="wind"></i> Crosswind</span>
+        </div>
+        <div id="best" hidden></div>
+      </section>
+      <section id="flight" aria-label="Flight controls">
+        <div id="glass" aria-label="Drag to move yoke"></div>
+        <div id="stick" hidden><div></div></div>
+        <button id="task"><i data-lucide="clipboard-list"></i><span></span></button>
+        <div id="radio" role="status" aria-live="polite"></div>
+        <div id="alert" role="alert"></div>
+        <div id="hint" hidden></div>
+        <div id="telemetry"></div>
+        <button id="page" hidden>Next ▾</button>
+        <div id="deck" data-view="pilot">
+          <div id="tabs">
+            <span class="tail">N172AZ</span>
+            <button data-view="pilot">Pilot</button>
+            <button data-view="engine">Engine</button>
+            <button data-view="radio">Radio</button>
+            <button id="check">Checklist</button>
+            <button id="inspect" aria-label="Inspect controls" aria-pressed="false">?</button>
+            <span id="dme"></span>
+          </div>
+          <section id="bay">
+            <div id="aux"></div>
+            <div id="six"><canvas id="gauges" aria-label="Flight instruments"></canvas></div>
+            <div id="stack"></div>
+            <div id="electrical"></div>
+            <div id="avionics"></div>
+          </section>
+          <div id="pedestal"></div>
+        </div>
+      </section>
+      <dialog id="overlay" aria-labelledby="modal-title">
+        <button id="close" class="icon-btn" aria-label="Close"><i data-lucide="x"></i></button>
+        <div class="eyebrow" id="tagline"></div>
+        <h2 id="modal-title"></h2>
+        <div id="detail"></div>
+        <div id="challenge" hidden>
+          <span id="flight-id"></span>
+          <button id="share"><i data-lucide="share-2"></i>Challenge a friend</button>
+        </div>
+        <div id="logbook" hidden>
+          <h3>v1 <span>·</span> Final Approach</h3>
+          <p>
+            The first build used gates. The new 172S cockpit adds a cold start, taxiing, tower calls
+            and an instrument approach. Retry the same flight or challenge a friend to beat your
+            score.
+          </p>
+          <div class="stats">
+            <div>Flights<b id="attempts"></b></div>
+            <div>Landed<b id="landed"></b></div>
+            <div>Replays<b id="replayed"></b></div>
+          </div>
+          <details>
+            <summary>Playtest summary</summary>
+            <p id="summary"></p>
+            <button id="copy-log"><i data-lucide="copy"></i>Copy summary</button>
+          </details>
+          <p class="privacy">
+            Your score and play stats stay in this browser until you share them. The Merry Shipmas
+            visitor counter uses a browser ID to count visits.
+          </p>
+        </div>
+        <div id="copy-status" role="status"></div>
+        <textarea
+          id="manual-copy"
+          aria-label="Select and copy this text"
+          readonly
+          hidden
+        ></textarea>
+        <div class="actions">
+          <button class="primary" id="continue"></button>
+          <button class="secondary" id="home"><i data-lucide="house"></i>Menu</button>
+        </div>
+      </dialog>
+      <noscript>Enable JavaScript to fly in SIM.</noscript>
+    </main>
+    <script defer src="https://app.merryshipmas.com/u.js" data-project="sim-f3face"></script>
+  </body>
 </html>
